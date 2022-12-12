@@ -54,10 +54,10 @@ As our TA pointed out, we should try to implement our code in a way that ensures
 ## Code Smells and Refactoring
 Here, we will list any code smells we find, along with links to the issue related to them and refactoring suggestions.
 
-1. Repeated code: Whenever a Stats entity is needed, any interactor that needs it will load a dictionary of the stats from memory, create the StatsUser object, access/update stats from it, then save it back into memory. Because this involves several interactors sharing a similar code structure (and therefore all of these interactor needs to know about how stats is saved, which increases coupling), this can cause problems if some part of this procedure is changed (this is also a *Shotgun Surgery* code smell since a change in how stats is stored would result in multiple small changes in all of these interactors). 
+1. **Repeated code:** Whenever a Stats entity is needed, any interactor that needs it will load a dictionary of the stats from memory, create the StatsUser object, access/update stats from it, then save it back into memory. Because this involves several interactors sharing a similar code structure (and therefore all of these interactor needs to know about how stats is saved, which increases coupling), this can cause problems if some part of this procedure is changed (this is also a *Shotgun Surgery* code smell since a change in how stats is stored would result in multiple small changes in all of these interactors). 
 **Solution:** We could extract a class containing these steps, whose responsibility would be to load stats from memory, update/return stats as needed, and then save stats back to memory. Any other interactor needing to do these things would simply call methods in this UpdateOrAccessStatsInteractor.
 
 ## Packaging
-
+As mentioned earlier, we are packaging by layers of Clean Architecture, and within each layer, the classes are packaged by feature/use case. For example, the `entities` package contains all the entities of the program, while the `use_cases` package contains further packages, each for a specific use case or feature, which then contains the classes within the use cases layer for that feature. This makes it easy to keep track of Clean Architecture in our program, while also making the files easy to navigate according to feature.
 
 ## Remaining Issues
