@@ -12,7 +12,7 @@ SOLID principles are important to abide by because they make code easily extensi
 |:---:|---|
 |Single Responsibility Principle| Our initial implementation of the game had a single Stats class that would store all kinds of stats, including the Player Stats and Boss Stats. However, we realized that this could be a violation of the Single Responsibility Principle, since some of the Player Stats (current HP during boss fight, temporary damage due to the use of consumables) would only depend on how the boss fights are implemented. Thus, if Boss Fights were to be implemented differently, the entire `Stats` class would have to change. We decided to separate the `Stats` class into two classes: the `StatsUser` class that stores the User's permanent stats that exist outside boss fights, and the `FightBossStats` class that stores the User's temporary stats that only change during the boss fight. This ensured that each class has **at most one source of potential change**. |
 |Open-Closed Principle| Most of our code is **open for extension and closed for modification**. |
-|Liskov Substitution Principle | |
+|Liskov Substitution Principle | We don't have many significant uses of inheritance in our code for now, so this is a bit hard to find. |
 |Interface Segregation Principle | All our interfaces are **small** and specify the public methods required to complete **a specific task**, so that no client has to write code for irrelevant methods when implementing an interface. For example, the StatsDisplayOutputBoundary only has one method for displaying the stats.|
 |Dependency Inversion| We have inverted dependency whenever to make sure high-level classes do not depend on low level details whenever a Clean Architecture boundary is crossed. This was done by letting the high-level classes publish an interface that the lower level classes then have to implement (**Details should depend on abstractions**), for example by making the interactor depend on the output boundary which is then implemented by the presenter. |
 
@@ -44,6 +44,19 @@ Here, we will list any code smells we find, along with links to the issue relate
 
 ## Packaging
 As mentioned earlier, we are packaging by layers of Clean Architecture, and within each layer, the classes are packaged by feature/use case. For example, the `entities` package contains all the entities of the program, while the `use_cases` package contains further packages, each for a specific use case or feature, which then contains the classes within the use cases layer for that feature. This makes it easy to keep track of Clean Architecture in our program, while also making the files easy to navigate according to feature.
+
+## Use of GitHub features for development
+### 1. GitHub Issues
+We used these to announce important changes to be made, as TODO lists, or to ask others for opinions on a problem.
+
+### 2. GitHub Wiki
+You're looking at it! This was very useful for documentation, and we hope to enhance our wiki in the future when we have prettier graphics to have somewhere where we can showcase them (and maybe go deeper into the lore of our world...).
+
+### 3. GitHub Actions
+GitHub Actions was used as a way to automate our project development and testing, and it gave us an easy way to find errors in our code and fix them.
+
+### 4. GitHub Projects
+We used Projects for a while as a way of organizing our workflow and sorting issues and pull requests into separate categories depending on priority/progress. The Basic Kanban template is especially useful, since it can be used to get an overview of our project and categorize tasks into todos, in-progress, completed etc. We definitely intend on using this going forward.
 
 ## Remaining Issues
 1. As mentioned above, some code smells still remain.
