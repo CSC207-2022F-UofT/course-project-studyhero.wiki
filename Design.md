@@ -25,7 +25,7 @@ SOLID principles are important to abide by because they make code easily extensi
 
 | SOLID Principle | Where we applied them |
 |:---:|---|
-|Single Responsibility Principle| Our initial implementation of the game had a single Stats class that would store all kinds of stats, including the Player Stats and Boss Stats. However, we realized that this could be a violation of the Single Responsibility Principle, since some of the Player Stats (current HP during boss fight, temporary damage due to the use of consumables) would only depend on how the boss fights are implemented. Thus, if Boss Fights were to be implemented differently, the entire Stats class would have to change. We decided to separate the Stats class into two classes: the StatsUser class that stores the User's permanent stats that exist outside boss fights, and the FightBossStats class that stores the User's temporary stats that only change during the boss fight. This ensured that each class has **at most one source of potential change**. |
+|Single Responsibility Principle| Our initial implementation of the game had a single Stats class that would store all kinds of stats, including the Player Stats and Boss Stats. However, we realized that this could be a violation of the Single Responsibility Principle, since some of the Player Stats (current HP during boss fight, temporary damage due to the use of consumables) would only depend on how the boss fights are implemented. Thus, if Boss Fights were to be implemented differently, the entire `Stats` class would have to change. We decided to separate the `Stats` class into two classes: the `StatsUser` class that stores the User's permanent stats that exist outside boss fights, and the `FightBossStats` class that stores the User's temporary stats that only change during the boss fight. This ensured that each class has **at most one source of potential change**. |
 |Open-Closed Principle| Most of our code is **open for extension and closed for modification**. |
 |Liskov Substitution Principle | |
 |Interface Segregation Principle | All our interfaces are **small** and specify the public methods required to complete **a specific task**, so that no client has to write code for irrelevant methods when implementing an interface. For example, the StatsDisplayOutputBoundary only has one method for displaying the stats.|
@@ -34,7 +34,7 @@ SOLID principles are important to abide by because they make code easily extensi
 Below are some examples of how abiding by the SOLID principles has made our code extensible:
 
 | Future Changes | Possible Implementation |
-|---|---|
+|Changing the UI| Because our presenters and controllers (and any classes that are in the inner layers of Clean Architecture) are not dependent on the UI, different UIs can easily be plugged out and plugged in as long as they implement the interface required by the presenters and controllers. |
 
 ## Design Patterns
 ### *Iterator*
@@ -42,14 +42,14 @@ For the inventory, the iterator design pattern was used to make it easy to itera
 index.
 
 ### *Dependency Injection*
-We used dependency injection in several places to invert dependency and make sure Clean Architecture isn't validated. For example, whenever StatsDisplayInteractor needs to be initialized, we use type StatsDisplayOutputBoundary in the constructor instead of the concrete StatsDisplayPresenter, then inject StatsDisplayPresenter object into the constructor to initialize the interactor.
+We used dependency injection in several places to invert dependency and make sure Clean Architecture isn't validated. For example, whenever `StatsDisplayInteractor` needs to be initialized, we use type `StatsDisplayOutputBoundary` in the constructor instead of the concrete `StatsDisplayPresenter`, then inject `StatsDisplayPresenter` object into the constructor to initialize the interactor.
 
 ### *Singleton (didn't use but considered)*
 We initially considered using the Singleton pattern for the Stats class, since there is only a single instance of the Stats class that will persist
 throughout the runtime of the program. However, we later decided to not go through with this, since singletons are harder to test due to the static nature of the object, and because it might hide dependencies between too many classes and cause greater coupling. 
 
 ### *Strategy (to be implemented)*
-As our TA pointed out, we should try to implement our code in a way that ensures that we can, in the future, have different types of boss fights or mini games that have the same general idea (defeating the boss based somehow on your stats) but different specifics (different from the rock-paper-scissors implementation). To do this, we have decided to refactor our code to have a Strategy design pattern, where there will be a BossFight context class containing the methods for creating the specific FightStrategy object that the user wants (e.g. RockPaperScissors or TicTacToe) and then deciding who wins based on which strategy has been used. **Due to time constraints, this is still yet to be implemented.**
+As our TA pointed out, we should try to implement our code in a way that ensures that we can, in the future, have different types of boss fights or mini games that have the same general idea (defeating the boss based somehow on your stats) but different specifics (different from the rock-paper-scissors implementation). To do this, we have decided to refactor our code to have a Strategy design pattern, where there will be a `BossFight` context class containing the methods for creating the specific `FightStrategy` object that the user wants (e.g. `RockPaperScissors` or `TicTacToe`) and then deciding who wins based on which strategy has been used. **Due to time constraints, this is still yet to be implemented.**
 
 ## Code Smells and Refactoring
 Here, we will list any code smells we find, along with links to the issue related to them and refactoring suggestions.
@@ -61,3 +61,6 @@ Here, we will list any code smells we find, along with links to the issue relate
 As mentioned earlier, we are packaging by layers of Clean Architecture, and within each layer, the classes are packaged by feature/use case. For example, the `entities` package contains all the entities of the program, while the `use_cases` package contains further packages, each for a specific use case or feature, which then contains the classes within the use cases layer for that feature. This makes it easy to keep track of Clean Architecture in our program, while also making the files easy to navigate according to feature.
 
 ## Remaining Issues
+1. As mentioned above, some code smells still remain.
+2. Some classes have not been fully tested yet (see Test Coverage in README).
+3. Strategy design pattern needs to be incorporated for the boss fights.
