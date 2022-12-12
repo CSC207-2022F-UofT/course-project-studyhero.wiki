@@ -5,7 +5,7 @@ The program is a productivity timer with an adventure game aspect, letting a use
 
 The character should have stats the user can access that show how strong they are and what equipment they have. These stats determine their ability to defeat bosses. The user should be able to change the timer settings to match how much time they want to study and save their progress if they want to keep how long they’ve studied for using the program.
 
-## Gameplay
+## Gameplay (Scenario Walkthroughs)
 
 ### Main Menu
 The game begins with a screen that asks you whether you want to **start a new game** or **load an existing game**.
