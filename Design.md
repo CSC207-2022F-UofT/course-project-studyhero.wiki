@@ -42,9 +42,12 @@ index.
 ### *Dependency Injection*
 We used dependency injection in several places to invert dependency and make sure Clean Architecture isn't validated. For example, whenever StatsDisplayInteractor needs to be initialized, we use type StatsDisplayOutputBoundary in the constructor instead of the concrete StatsDisplayPresenter, then inject StatsDisplayPresenter object into the constructor to initialize the interactor.
 
-### *Singleton*
+### *Singleton (didn't use but considered)*
+We initially considered using the Singleton pattern for the Stats class, since there is only a single instance of the Stats class that will persist
+throughout the runtime of the program. However, we later decided to not go through with this, since singletons are harder to test due to the static nature of the object, and because it might hide dependencies between too many classes and cause greater coupling. 
 
-### *Strategy*
+### *Strategy (to be implemented)*
+As our TA pointed out, we should try to implement our code in a way that ensures that we can, in the future, have different types of boss fights or mini games that have the same general idea (defeating the boss based somehow on your stats) but different specifics (different from the rock-paper-scissors implementation). To do this, we have decided to refactor our code to have a Strategy design pattern, where there will be a BossFight context class containing the methods for creating the specific FightStrategy object that the user wants (e.g. RockPaperScissors or TicTacToe) and then deciding who wins based on which strategy has been used. **Due to time constraints, this is still yet to be implemented.**
 
 ## Code Smells and Refactoring
 
