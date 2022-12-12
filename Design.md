@@ -1,4 +1,6 @@
 ## Clean Architecture Summary
+Because we have decided to package by layers of clean architecture (and by use case), our layering is obvious from our packaging structure (see Packaging). We have also made efforts to ensure that all dependencies are inwards, and there are no outward dependencies (however, there might be some issues -- see the Remaining Issues section for details.)
+
 Below is a diagram of the general layers of clean architecture in our project, and which of the classes go in which layer.
 
 [insert summary diagram]
@@ -50,7 +52,12 @@ throughout the runtime of the program. However, we later decided to not go throu
 As our TA pointed out, we should try to implement our code in a way that ensures that we can, in the future, have different types of boss fights or mini games that have the same general idea (defeating the boss based somehow on your stats) but different specifics (different from the rock-paper-scissors implementation). To do this, we have decided to refactor our code to have a Strategy design pattern, where there will be a BossFight context class containing the methods for creating the specific FightStrategy object that the user wants (e.g. RockPaperScissors or TicTacToe) and then deciding who wins based on which strategy has been used. **Due to time constraints, this is still yet to be implemented.**
 
 ## Code Smells and Refactoring
+Here, we will list any code smells we find, along with links to the issue related to them and refactoring suggestions.
+
+1. Repeated code: Whenever a Stats entity is needed, any interactor that needs it will load a dictionary of the stats from memory, create the StatsUser object, access/update stats from it, then save it back into memory. Because this involves several interactors sharing a similar code structure (and therefore all of these interactor needs to know about how stats is saved, which increases coupling), this can cause problems if some part of this procedure is changed (this is also a *Shotgun Surgery* code smell since a change in how stats is stored would result in multiple small changes in all of these interactors). 
+*Solution:* We could extract a class containing these steps, whose responsibility would be to load stats from memory, update/return stats as needed, and then save stats back to memory. Any other interactor needing to do these things would simply call methods in this UpdateOrAccessStatsInteractor.
 
 ## Packaging
+
 
 ## Remaining Issues
