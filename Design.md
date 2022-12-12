@@ -8,17 +8,15 @@ Below, we have tried to document how each of our feature implementations (stats,
 
 ### 1. Timer
 
-### 2. Dialog
+### 2. Break Menu & Shop
 
-### 3. Break Menu & Shop
+### 3. Inventory
 
-### 4. Inventory
+### 4. Stats
 
-### 5. Stats
+### 5. Boss Fights
 
-### 6. Boss Fights
-
-### 7. Saving and Loading
+### 6. Saving and Loading
 
 ## SOLID Principles
 SOLID principles are important to abide by because they make code easily extensible, such that very little change has to be made to existing code whenever a feature is added or modified. Below, we identify how we tried to make the implementation of our project consistent with the SOLID principles. Then, we talk about why this has made our code easily extensible by giving some examples of possible future extensions and general overviews of how we would implement them without having to change our code too much.
