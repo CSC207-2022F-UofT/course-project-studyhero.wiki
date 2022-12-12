@@ -1,24 +1,9 @@
 ## Clean Architecture Summary
-Because we have decided to package by layers of clean architecture (and by use case), our layering is obvious from our packaging structure (see Packaging). We have also made efforts to ensure that all dependencies are inwards, and there are no outward dependencies (however, there might be some issues -- see the Remaining Issues section for details.)
+Because we have decided to package by layers of clean architecture (and by use case), our layering is obvious from our packaging structure (see [Packaging](https://github.com/CSC207-2022F-UofT/course-project-studyhero/wiki/Design#packaging)). We have also made efforts to ensure that all dependencies are inwards, and there are no outward dependencies (however, there might be some issues -- see the [Remaining Issues](https://github.com/CSC207-2022F-UofT/course-project-studyhero/wiki/Design#packaging) section for details.)
 
 Below is a diagram of the general layers of clean architecture in our project, and which of the classes go in which layer.
 
 [insert summary diagram]
-
-## Feature-specific architecture
-Below, we have tried to document how each of our feature implementations (stats, boss fights, dialog, shop, inventory, timer, saving and loading) follow Clean Architecture.
-
-### 1. Timer
-
-### 2. Break Menu & Shop
-
-### 3. Inventory
-
-### 4. Stats
-
-### 5. Boss Fights
-
-### 6. Saving and Loading
 
 ## SOLID Principles
 SOLID principles are important to abide by because they make code easily extensible, such that very little change has to be made to existing code whenever a feature is added or modified. Below, we identify how we tried to make the implementation of our project consistent with the SOLID principles. Then, we talk about why this has made our code easily extensible by giving some examples of possible future extensions and general overviews of how we would implement them without having to change our code too much.
