@@ -5,6 +5,8 @@ Below is a diagram of the general layers of clean architecture in our project, a
 
 [insert summary diagram]
 
+UPDATE 12/12: We've decided to change the organize the packaging by feature/use case. Inside each feature, however, you should be able to encounter folders with different layers of clean architecture! 
+
 ## SOLID Principles
 SOLID principles are important to abide by because they make code easily extensible, such that very little change has to be made to existing code whenever a feature is added or modified. Below, we identify how we tried to make the implementation of our project consistent with the SOLID principles. Then, we talk about why this has made our code easily extensible by giving some examples of possible future extensions and general overviews of how we would implement them without having to change our code too much.
 
@@ -44,6 +46,8 @@ Here, we will list any code smells we find, along with links to the issue relate
 
 ## Packaging
 As mentioned earlier, we are packaging by layers of Clean Architecture, and within each layer, the classes are packaged by feature/use case. For example, the `entities` package contains all the entities of the program, while the `use_cases` package contains further packages, each for a specific use case or feature, which then contains the classes within the use cases layer for that feature. This makes it easy to keep track of Clean Architecture in our program, while also making the files easy to navigate according to feature.
+
+UPDATE 12/12: As mentioned in the previous update, we have decided to change our packaging strategy to one that packages by feature/use case. Inside each feature's package, there should be further packages with layers of clean architecture. This change was implemented to make file navigation more natural/intuitive. 
 
 ## Use of GitHub features for development
 ### 1. GitHub Issues
